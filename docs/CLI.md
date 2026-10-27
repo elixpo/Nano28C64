@@ -14,6 +14,7 @@ before running `program`.
 eeprom28c64 ports
 eeprom28c64 info IMAGE [--fill FF]
 eeprom28c64 program IMAGE [-p PORT] [--fill FF]
+eeprom28c64 flash IMAGE [-p PORT] [--fill FF]     # program + verify, then reconnect and verify again
 eeprom28c64 verify IMAGE [-p PORT] [--fill FF]
 eeprom28c64 dump OUTPUT [-p PORT]
 ```

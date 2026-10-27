@@ -103,6 +103,17 @@ def command_program(args) -> int:
     return 0
 
 
+def command_flash(args) -> int:
+    """Program, then reconnect and verify again from a fresh session."""
+    command_program(args)
+    print("Reconnecting for an independent verify pass...")
+    with Programmer(choose_port(args.port)) as programmer:
+        actual = read_device(programmer, "Re-verifying")
+    compare_image(load_image(args.image, args.fill), actual)
+    print("FLASH OK: chip matches the image on both passes.")
+    return 0
+
+
 def command_verify(args) -> int:
     image = load_image(args.image, args.fill)
     show_image(image, Path(args.image))
@@ -142,6 +153,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     for name, help_text, function in (
         ("program", "program and fully verify an image", command_program),
+        ("flash", "program, verify, then reconnect and verify again", command_flash),
         ("verify", "compare the EEPROM with an image", command_verify),
     ):
         command = subparsers.add_parser(name, help=help_text)
